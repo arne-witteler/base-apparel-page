@@ -94,12 +94,13 @@ html, body {
   padding: 8px 24px;
   border: none;
   font-size: 16px;
-  color: var(--color-pink-400);
+  color: var(--color-gray-900);
   opacity: 0.7;
   line-height: 2.15;
   height: 100%;
   outline: none;
   background: transparent;
+  z-index: 2;
 }
 
 .coming-soon__input::placeholder {
@@ -118,18 +119,29 @@ html, body {
   border-radius: 28px;
   background: var(--color-gradient-2);
   cursor: pointer;
-  transition: opacity 0.25s ease;
-  z-index: 2;
+  transition: transform 0.25s ease, filter 0.3s ease;
+  z-index: 1;
   box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
 }
 
+
 .coming-soon__button:hover {
-  opacity: 0.85;
+  filter: brightness(1.2);
 }
 
 .coming-soon__button img {
   width: 12px;
   height: 12px;
+}
+
+.coming-soon__error-icon {
+  display: none;
+  position: absolute;
+  right: 80px;
+  width: 16px;
+  height: 16px;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .coming-soon__error-message {
@@ -139,6 +151,17 @@ html, body {
   font-weight: var(--font-weight-regular);
   margin-top: 1rem;
   margin-left: 1.5rem;
+  position: absolute;
+}
+
+.coming-soon__success-message {
+  display: none;
+  font-size: 13px;
+  color: var(--color-grey-900);
+  font-weight: var(--font-weight-regular);
+  margin-top: 1rem;
+  margin-left: 1.5rem;
+  position: absolute;
 }
 
 .coming-soon__attribution {
@@ -185,11 +208,27 @@ html, body {
     z-index: 2;
     box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
   }
+
+  .coming-soon__button.error {
+    animation: nudgeRight 0.25s ease forwards;
+    fill: brightness(1.2);
+  }
+
+  .coming-soon__error-icon {
+    right: 50px;
+  }
+
+  @keyframes nudgeRight {
+    0%   { transform: translateX(0); }
+    25%  { transform: translateX(10px); }
+    50%  { transform: translateX(20px); }
+    75% { transform: translateX(30px); }
+    100% { transform: translateX(40px); }
+  }
 }
 
 @media (min-width: 1024px) {
 
-  
   .coming-soon-page {
     display: block;
     min-height: 100vh;
@@ -226,7 +265,7 @@ html, body {
   .coming-soon__content {
     flex: 1;
     max-width: none;
-    margin: 0;
+    margin: 0 4rem 0 0;
     padding: 0 2rem 0 10rem;
     display: flex;
     flex-direction: column;
@@ -263,5 +302,4 @@ html, body {
   .coming-soon__attribution a {
     color: hsl(228, 45%, 44%);
   }
-
-}
+}}
