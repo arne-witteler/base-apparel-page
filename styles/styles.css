@@ -132,6 +132,15 @@ html, body {
   height: 12px;
 }
 
+.coming-soon__error-message {
+  display: none;
+  font-size: 13px;
+  color: var(--color-red-400);
+  font-weight: var(--font-weight-regular);
+  margin-top: 1rem;
+  margin-left: 1.5rem;
+}
+
 .coming-soon__attribution {
   font-size: 11px;
   text-align: center;
