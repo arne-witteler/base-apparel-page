@@ -1,27 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles/styles.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="styles/styles.css"/>
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png"/>
     <title>Frontend Mentor | Base Apparel coming soon page</title>
     <script src="script.js" defer></script>
   </head>
+
   <body>
+    <main>
+      <section class="coming-soon">
+        <img src="./images/logo.svg" alt="Base Apparel Logo" class="coming-soon__logo"/>
+        <img src="./images/hero-mobile.jpg" alt="Background Image Mobile" class="coming-soon__background coming-soon__background--mobile"/>
+        <img src="./images/hero-desktop.jpg" alt="Background Image Desktop" class="coming-soon__background coming-soon__background--desktop"/>
 
-  We're coming soon
+        <h1 class="coming-soon__title">
+          <span class="coming-soon__title-highlight">We're</span> coming soon
+        </h1>
+        <p class="coming-soon__text">
+          Hello fellow shoppers! We're currently building our new fashion store.
+          Add your email below to stay up-to-date with announcements and our
+          launch deals.
+        </p>
+        <label for="email" class="coming-soon__label">Email Address</label>
+        <input type="email" id="email" placeholder="Email Address" required class="coming-soon__input"/>
 
-  Hello fellow shoppers! We're currently building our new fashion store. 
-  Add your email below to stay up-to-date with announcements and our launch deals.
-
-  Email Address
-  
-  <footer>
-      <p class="attribution">
-      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-      Coded by <a href="https://github.com/arne-witteler">Arne Witteler</a>.
-    </p>
-    </footer>
+        <footer class="coming-soon__footer">
+          <p class="coming-soon__attribution">Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" class="coming-soon__link">Frontend Mentor</a>.
+            Coded by <a href="https://github.com/arne-witteler" target="_blank" class="coming-soon__link">Arne Witteler</a>.</p>
+        </footer>
+      </section>
+    </main>
   </body>
 </html>
