@@ -7,9 +7,20 @@
   font-family: var(--font-family-sans);
 }
 
+html {
+  background: var(--color-gradient-1);
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
 .coming-soon-page {
   display: flex;
-  min-height: 100vh;
+  min-height: 100%;
+  align-items: center;
+  justify-content: center;
   background: var(--color-gradient-1);
 }
 
@@ -18,17 +29,23 @@
   margin: 32px;
 }
 
-.coming-soon__background--mobile {
-  width: 100%;
+.coming-soon__header--mobile {
+  width: 100vw;
   display: block;
+  max-height: 40vh;
+  object-fit: cover;
+  object-position: top center;
 }
 
-.coming-soon__background--desktop {
+.coming-soon__header--desktop {
   display: none;
 }
 
-.coming-soon__content{
+.coming-soon__content {
   padding: 64px 32px;
+  z-index: 1;
+  max-width: 445px;
+  margin: 0 auto;
 }
 
 .coming-soon__title {
@@ -62,38 +79,180 @@
 
 .coming-soon__submit {
   display: flex;
-  flex-direction: row;
+  position: relative;
+  align-items: center;
+  border: 1px solid var(--color-pink-400);
+  border-radius: 28px;
+  overflow: visible;
+  height: 48px;
+  width: 100%;
+  background: transparent;
 }
 
 .coming-soon__input {
-  width: 100%;
+  flex: 1;
   padding: 8px 24px;
-  border: 1px solid var(--color-pink-400);
-  border-radius: 28px;
+  border: none;
   font-size: 16px;
-  outline: none;
   color: var(--color-pink-400);
   opacity: 0.7;
   line-height: 2.15;
-  height: 48px;
+  height: 100%;
+  outline: none;
+  background: transparent;
+}
+
+.coming-soon__input::placeholder {
+  color: var(--color-pink-400);
+  opacity: 0.7;
 }
 
 .coming-soon__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 64px;
-  height: 48px;
-  position: absolute;
-  right: 32px;
-  padding: 14px 22px 14px 24px;
-  border-radius: 28px;
+  height: 104.5%;
+  margin-right: -2px;
   border: none;
+  border-radius: 28px;
   background: var(--color-gradient-2);
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+  z-index: 2;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+}
+
+.coming-soon__button:hover {
+  opacity: 0.85;
+}
+
+.coming-soon__button img {
+  width: 12px;
+  height: 12px;
 }
 
 .coming-soon__attribution {
   font-size: 11px;
   text-align: center;
+  padding: 1rem 0;
 }
 
 .coming-soon__attribution a {
   color: hsl(228, 45%, 44%);
+}
+
+@media (min-width: 768px) {
+  .coming-soon__header--mobile {
+    width: 100vw;
+    max-height: 400px;
+    object-fit: cover;
+    object-position: top center;
+    z-index: 0;
+  }
+
+  .coming-soon__title {
+    font-size: 64px;
+    letter-spacing: 17.5px;
+    line-height: 1.1;
+  }
+
+  .coming-soon__title-highlight {
+    line-height: 1;
+  }
+
+  .coming-soon__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 104.5%;
+    margin-right: -2px;
+    border: none;
+    border-radius: 28px;
+    background: var(--color-gradient-2);
+    cursor: pointer;
+    transition: opacity 0.25s ease;
+    z-index: 2;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+
+  
+  .coming-soon-page {
+    display: block;
+    min-height: 100vh;
+  }
+
+  .coming-soon__logo {
+    position: absolute;
+    top: 5rem;
+    left: 10rem;
+    margin: 0;
+    z-index: 2;
+  }
+
+  .coming-soon__layout {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .coming-soon__header--mobile {
+    display: none;
+  }
+
+  .coming-soon__header--desktop {
+    display: block;
+    max-width: 50%; 
+    height: 100vh;
+    object-fit: cover;
+    object-position: center right;
+    align-self: stretch;
+  }
+
+  .coming-soon__content {
+    flex: 1;
+    max-width: none;
+    margin: 0;
+    padding: 0 2rem 0 10rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+
+    background-image: url('../images/bg-pattern-desktop.svg');
+    background-size: cover;
+  }
+
+  .coming-soon__title {
+    text-align: left;
+    max-width: 450px;
+  }
+
+  .coming-soon__text {
+    text-align: left;
+    max-width: 450px;
+  }
+
+  .coming-soon__submit {
+    max-width: 450px;
+  }
+
+  .coming-soon__attribution {
+    position: absolute;
+    font-size: 11px;
+    text-align: center;
+    bottom: 1rem;
+    left: 5rem;
+    z-index: 2;
+  }
+
+  .coming-soon__attribution a {
+    color: hsl(228, 45%, 44%);
+  }
+
 }
